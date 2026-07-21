@@ -5,6 +5,23 @@ resolved tickets from TicketAI as its knowledge base, with citations, a
 confidence threshold, and a human approval step before anything is
 published.
 
-See `docs/architecture.md` for the full design.
+See `docs/architecture.md` for the full design, and `docs/build-log.md`
+for a running record of what's been built and why, including decisions
+made along the way that weren't in the original plan.
 
-> Status: early development.
+## Status: in progress
+
+Built and verified so far:
+- **Ingestion**: resolved tickets are formatted, embedded (local model),
+  and stored in both a vector store (Chroma) and metadata store (SQLite).
+- **Retrieval and generation**: the core RAG loop, a question is
+  embedded, matched against stored chunks, and Claude generates an
+  answer grounded only in what was retrieved.
+- **Citation validation**: every citation Claude reports is independently
+  checked against what was actually retrieved, catching hallucinated or
+  malformed citations rather than trusting them silently.
+
+Still to come: confidence handling, a groundedness evaluation harness,
+a human approval workflow, incremental re-indexing, an MCP server, and
+the full test suite.
+
