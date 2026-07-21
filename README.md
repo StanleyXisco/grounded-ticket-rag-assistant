@@ -38,6 +38,10 @@ Built and verified so far:
 - **Incremental re-indexing**: a ticket can be updated or removed from
   the knowledge base without rebuilding anything else, tested directly
   against both storage layers.
+- **MCP server**: the knowledge base and approval workflow are exposed
+  as four callable tools (ask, list pending, approve, reject), same
+  dual-interface pattern as TicketAI. The evaluation harness is
+  deliberately not exposed, it's a developer-only tool.
 
-Still to come: an MCP server, and the full test suite.
+Still to come: the full test suite and a final documentation pass.
 
