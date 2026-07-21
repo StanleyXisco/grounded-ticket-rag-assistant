@@ -74,3 +74,8 @@ def get_chunk(chunk_id: str) -> dict | None:
 def count_chunks() -> int:
     with sqlite3.connect(DB_PATH) as conn:
         return conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+
+
+def delete_chunk(chunk_id: str) -> None:
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute("DELETE FROM chunks WHERE chunk_id = ?", (chunk_id,))
