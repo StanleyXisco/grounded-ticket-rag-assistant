@@ -48,7 +48,17 @@ def add_chunk(chunk_id: str, text: str, embedding: list[float], metadata: dict) 
     Chroma's `upsert` (update-or-insert) is what makes incremental
     re-indexing possible: calling this again with the same chunk_id
     replaces the existing entry instead of duplicating it.
+
+    Chroma rejects an empty metadata dict outright (raises ValueError),
+    a real constraint discovered while writing tests for this function.
+    Since a chunk with genuinely no metadata is a reasonable thing to
+    pass in, this substitutes a minimal placeholder rather than letting
+    every caller need to know about and work around Chroma's specific
+    validation rule themselves.
     """
+    if not metadata:
+        metadata = {"_no_metadata": True}
+
     _collection().upsert(
         ids=[chunk_id],
         embeddings=[embedding],

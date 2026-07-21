@@ -240,6 +240,68 @@ confirmed the pending list cleared afterward, and confirmed calling
 `approve_answer` on a nonexistent id returns a clean error dict instead
 of raising.
 
+## feature/tests
+
+**What**: 13 test files, 52 tests total, covering every module built so
+far: vector store, metadata store, ingestion, retrieval, generation,
+citations, confidence, the RAG orchestration layer, the groundedness
+judge, the eval harness's own aggregation logic, the approval workflow,
+re-indexing, and all four MCP tools.
+
+**Approach**: real embeddings (which this sandbox can't download, see
+the ingestion entry above) are replaced everywhere with a deterministic
+fake embedding function, and the Claude API is mocked at every call
+site, same philosophy as TicketAI, anyone can clone this and run the
+full suite without an API key, real network access, or the actual
+embedding model. `conftest.py` gives every test its own throwaway SQLite
+file and throwaway Chroma directory, so tests can't leak state into each
+other or touch real project data.
+
+**Two real bugs found and fixed while writing this branch**, not just
+theoretical risks, actual failures the test suite caught:
+
+**Bug 1: `approval.py` was silently ignoring `metadata_store.DB_PATH`
+changes.** The module did `from app.metadata_store import DB_PATH`,
+which copies the *value* of `DB_PATH` into `approval.py`'s own
+namespace at the moment it's first imported, not a live reference back
+to `metadata_store`. When the test fixture repointed
+`metadata_store.DB_PATH` to a fresh temp file per test, `approval.py`
+never saw that change, it kept using its own frozen copy from import
+time. In practice this meant review data was silently leaking between
+tests that should have been fully isolated, they were actually all
+hitting the same real underlying file. This is the exact same class of
+bug as the `is_confident` patch-target issue from the
+confidence-handling branch, but this time it was a genuine production
+bug, not just a test-mocking inconvenience: anyone who tried pointing
+this app at a different database file would have found `approval.py`
+quietly ignoring that and writing somewhere else regardless.
+
+**The fix, and the general lesson**: changed `from app.metadata_store
+import DB_PATH` to `from app import metadata_store`, then referenced
+`metadata_store.DB_PATH` at each call site instead of a bare `DB_PATH`.
+The general rule this points to: for any value that might legitimately
+change after import (config, paths, anything a test might need to
+override), import the *module* and access the attribute through it at
+call time, not `from module import name`, which freezes a copy. This is
+worth remembering as a default habit, not just a one-off fix.
+
+**Bug 2: Chroma rejects an empty metadata dict outright.** Calling
+`vector_store.add_chunk(..., metadata={})` raised a `ValueError` from
+Chroma itself, `"Expected metadata to be a non-empty dict"`, a real API
+constraint that wasn't accounted for when the function was first
+written. Fixed by having `add_chunk` substitute a minimal placeholder
+(`{"_no_metadata": True}`) when given an empty dict, so every future
+caller doesn't need to independently discover and work around Chroma's
+specific validation rule.
+
+**Verified**: all 52 tests pass. Both bugs above were caught specifically
+because the test suite exercised multiple tests in sequence against
+supposedly isolated storage, and a chunk with genuinely empty metadata,
+scenarios that hadn't come up in the earlier branches' one-off manual
+verification runs. This is itself worth noting as the actual value of a
+real test suite over ad hoc manual checks, it catches interaction and
+edge cases that a single happy-path run doesn't surface.
+
 ## Still to come
 
 - `feature/confidence-handling` — retrieval-level "I don't know" when

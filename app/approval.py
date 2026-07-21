@@ -38,11 +38,10 @@ import sqlite3
 
 from app import metadata_store, vector_store
 from app.embeddings import embed_text
-from app.metadata_store import DB_PATH
 
 
 def init_db() -> None:
-    with sqlite3.connect(DB_PATH) as conn:
+    with sqlite3.connect(metadata_store.DB_PATH) as conn:
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS reviews (
@@ -73,7 +72,7 @@ def submit_for_review(question: str, result: dict) -> int:
     cited_ids = [chunk["id"] for chunk in result["citations"]]
     created_at = datetime.now(timezone.utc).isoformat()
 
-    with sqlite3.connect(DB_PATH) as conn:
+    with sqlite3.connect(metadata_store.DB_PATH) as conn:
         cursor = conn.execute(
             """
             INSERT INTO reviews (question, answer, cited_chunk_ids, status, created_at)
@@ -86,7 +85,7 @@ def submit_for_review(question: str, result: dict) -> int:
 
 def list_pending() -> list[dict]:
     """List all reviews still awaiting a decision."""
-    with sqlite3.connect(DB_PATH) as conn:
+    with sqlite3.connect(metadata_store.DB_PATH) as conn:
         conn.row_factory = sqlite3.Row
         rows = conn.execute(
             "SELECT * FROM reviews WHERE status = 'pending' ORDER BY created_at"
@@ -95,7 +94,7 @@ def list_pending() -> list[dict]:
 
 
 def get_review(review_id: int) -> dict | None:
-    with sqlite3.connect(DB_PATH) as conn:
+    with sqlite3.connect(metadata_store.DB_PATH) as conn:
         conn.row_factory = sqlite3.Row
         row = conn.execute(
             "SELECT * FROM reviews WHERE review_id = ?", (review_id,)
@@ -145,7 +144,7 @@ def approve(review_id: int, reviewer: str | None = None) -> dict | None:
     chunk_id = _publish_to_knowledge_base(review_id, review["question"], review["answer"])
 
     reviewed_at = datetime.now(timezone.utc).isoformat()
-    with sqlite3.connect(DB_PATH) as conn:
+    with sqlite3.connect(metadata_store.DB_PATH) as conn:
         conn.execute(
             """
             UPDATE reviews
@@ -161,7 +160,7 @@ def reject(review_id: int, reviewer: str | None = None, reason: str | None = Non
     """Reject a pending answer. Nothing gets published. Returns the
     updated review, or None if review_id doesn't exist."""
     reviewed_at = datetime.now(timezone.utc).isoformat()
-    with sqlite3.connect(DB_PATH) as conn:
+    with sqlite3.connect(metadata_store.DB_PATH) as conn:
         conn.execute(
             """
             UPDATE reviews

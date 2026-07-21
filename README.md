@@ -42,6 +42,10 @@ Built and verified so far:
   as four callable tools (ask, list pending, approve, reject), same
   dual-interface pattern as TicketAI. The evaluation harness is
   deliberately not exposed, it's a developer-only tool.
+- **Full test suite**: 52 tests across every module, all embeddings and
+  Claude API calls mocked so the suite runs offline without any API key
+  or the real embedding model. Writing this suite surfaced and fixed two
+  real bugs, see `docs/build-log.md` for the full writeup.
 
-Still to come: the full test suite and a final documentation pass.
+Still to come: a final documentation pass.
 
