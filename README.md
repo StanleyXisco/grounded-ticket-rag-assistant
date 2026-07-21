@@ -20,8 +20,12 @@ Built and verified so far:
 - **Citation validation**: every citation Claude reports is independently
   checked against what was actually retrieved, catching hallucinated or
   malformed citations rather than trusting them silently.
+- **Confidence handling**: a cheap retrieval-level check runs before
+  generation, skipping the API call entirely and returning "I don't
+  know" if nothing relevant was found, complementing the generation-level
+  check Claude performs on its own.
 
-Still to come: confidence handling, a groundedness evaluation harness,
-a human approval workflow, incremental re-indexing, an MCP server, and
-the full test suite.
+Still to come: a groundedness evaluation harness, a human approval
+workflow, incremental re-indexing, an MCP server, and the full test
+suite.
 
