@@ -111,6 +111,39 @@ imports the name directly (`from app.confidence import is_confident`),
 so the patch has to target `app.rag.is_confident`, where the name is
 actually used, not where it's defined.
 
+## feature/groundedness-eval
+
+**What**: `app/judge.py`, `app/eval.py`, `data/seed_tickets.json`,
+`data/eval_questions.json`.
+
+**Key decisions**:
+- Groundedness (does the answer's claims actually trace back to its
+  cited source, not just sound plausible) is checked by a genuinely
+  separate Claude call with a narrow, strict "fact-checker" prompt, not
+  a second question tacked onto the same generation call. Using the
+  same model to grade its own answer in the same breath it wrote it
+  would be checking its own work with no independent perspective.
+- The judge explicitly allows paraphrasing but flags any claim the
+  source doesn't actually support, entailment, not exact word matching.
+- 8 seed tickets and 12 test questions were drafted together with the
+  user before writing code, deliberately split into four categories:
+  directly answerable (tests paraphrase handling), topically adjacent
+  but not actually covered (tests against overreaching), completely
+  unrelated (tests the retrieval-level confidence check), and vague or
+  multi-hop questions (tests edge behavior).
+- The eval report tracks three separate metrics rather than one blended
+  score: behavior accuracy (did it answer or decline correctly),
+  citation accuracy (did it cite the right source, only checked for
+  questions that were actually answered and had an expected citation),
+  and groundedness rate (only checked among answered questions, since
+  there's nothing to judge when the system correctly declined).
+
+**Verified**: tested the harness's orchestration and aggregation logic
+directly against a hand constructed scenario with known correct answers
+(including an over-answered case that should have declined, and a
+wrong-citation case), and confirmed all three summary metrics matched
+hand-computed expected values exactly.
+
 ## Still to come
 
 - `feature/confidence-handling` — retrieval-level "I don't know" when

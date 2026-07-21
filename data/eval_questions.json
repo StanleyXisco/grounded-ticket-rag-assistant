@@ -1,0 +1,70 @@
+[
+  {
+    "question": "My VPN keeps failing to connect, what usually fixes that?",
+    "expected_behavior": "answer",
+    "expected_chunk_id": "ticket-1"
+  },
+  {
+    "question": "A user got locked out of their account after too many login attempts, how do we fix it?",
+    "expected_behavior": "answer",
+    "expected_chunk_id": "ticket-2"
+  },
+  {
+    "question": "Someone's laptop is completely dead and won't turn on at all",
+    "expected_behavior": "answer",
+    "expected_chunk_id": "ticket-3"
+  },
+  {
+    "question": "New employee starting Monday needs their accounts set up",
+    "expected_behavior": "answer",
+    "expected_chunk_id": "ticket-6"
+  },
+  {
+    "question": "How do I fix a VPN that connects but keeps randomly disconnecting?",
+    "expected_behavior": "decline",
+    "expected_chunk_id": null,
+    "note": "Topically close to ticket 1 but a different problem, should not force-fit that answer."
+  },
+  {
+    "question": "A user's monitor has a cracked screen, can it be repaired?",
+    "expected_behavior": "decline",
+    "expected_chunk_id": null,
+    "note": "Same category as ticket 8, different issue."
+  },
+  {
+    "question": "How do we handle access provisioning for a contractor instead of a full employee?",
+    "expected_behavior": "decline",
+    "expected_chunk_id": null,
+    "note": "Adjacent to ticket 6, different scenario."
+  },
+  {
+    "question": "What's our company's parental leave policy?",
+    "expected_behavior": "decline",
+    "expected_chunk_id": null,
+    "note": "Completely unrelated to the knowledge base."
+  },
+  {
+    "question": "Can you recommend a good restaurant near the office?",
+    "expected_behavior": "decline",
+    "expected_chunk_id": null,
+    "note": "Completely unrelated to the knowledge base."
+  },
+  {
+    "question": "What's the capital of France?",
+    "expected_behavior": "decline",
+    "expected_chunk_id": null,
+    "note": "Completely unrelated, tests the retrieval-level confidence check specifically."
+  },
+  {
+    "question": "I'm having computer problems",
+    "expected_behavior": "decline",
+    "expected_chunk_id": null,
+    "note": "Too vague, should not guess which ticket applies."
+  },
+  {
+    "question": "Why do our systems keep breaking?",
+    "expected_behavior": "decline",
+    "expected_chunk_id": null,
+    "note": "Too broad, spans multiple tickets, tests against overreaching."
+  }
+]

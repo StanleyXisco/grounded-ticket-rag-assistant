@@ -24,8 +24,12 @@ Built and verified so far:
   generation, skipping the API call entirely and returning "I don't
   know" if nothing relevant was found, complementing the generation-level
   check Claude performs on its own.
+- **Groundedness evaluation**: an independent Claude "judge" call checks
+  whether each generated answer's claims are actually supported by its
+  cited source, run against a labeled set of 12 test questions to
+  produce measurable accuracy figures, not just a claim that the system
+  works.
 
-Still to come: a groundedness evaluation harness, a human approval
-workflow, incremental re-indexing, an MCP server, and the full test
-suite.
+Still to come: a human approval workflow, incremental re-indexing, an
+MCP server, and the full test suite.
 

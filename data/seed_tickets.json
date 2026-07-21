@@ -1,0 +1,74 @@
+[
+  {
+    "ticket_id": 1,
+    "subject": "VPN will not connect",
+    "description": "User cannot establish a VPN connection since this morning, blocking remote work.",
+    "category": "Network",
+    "urgency": "High",
+    "summary": "VPN client had a stale cached credential.",
+    "suggested_response": "Cleared the cached VPN credentials and had the user reconnect."
+  },
+  {
+    "ticket_id": 2,
+    "subject": "Locked out after password reset",
+    "description": "User is locked out of their account after several failed password reset attempts.",
+    "category": "Access",
+    "urgency": "Critical",
+    "summary": "Account was locked due to too many failed attempts.",
+    "suggested_response": "Unlocked the account via the identity portal and had the user reset their password again."
+  },
+  {
+    "ticket_id": 3,
+    "subject": "Laptop will not power on",
+    "description": "User's laptop is completely unresponsive and shows no signs of powering on.",
+    "category": "Hardware",
+    "urgency": "High",
+    "summary": "Charging cable was faulty.",
+    "suggested_response": "Replaced the charging cable, laptop powered on normally afterward."
+  },
+  {
+    "ticket_id": 4,
+    "subject": "Excel crashes on open",
+    "description": "Excel crashes immediately every time the user tries to open it.",
+    "category": "Software",
+    "urgency": "Medium",
+    "summary": "A corrupted Excel add-in was causing the crash on startup.",
+    "suggested_response": "Disabled the corrupted add-in and reinstalled Office, Excel now opens normally."
+  },
+  {
+    "ticket_id": 5,
+    "subject": "Slow WiFi in east wing",
+    "description": "Multiple users in the east wing report very slow WiFi throughout the day.",
+    "category": "Network",
+    "urgency": "Medium",
+    "summary": "The single access point covering that area was overloaded with connected devices.",
+    "suggested_response": "Installed a second access point in the east wing to balance the load."
+  },
+  {
+    "ticket_id": 6,
+    "subject": "New starter needs system access",
+    "description": "A new employee starts Monday and needs their accounts and system access set up.",
+    "category": "Access",
+    "urgency": "Medium",
+    "summary": "Standard onboarding access had not yet been provisioned.",
+    "suggested_response": "Provisioned accounts and access following the standard new-employee onboarding checklist."
+  },
+  {
+    "ticket_id": 7,
+    "subject": "Outlook not syncing email",
+    "description": "User's Outlook stopped syncing new emails several hours ago.",
+    "category": "Software",
+    "urgency": "Medium",
+    "summary": "The cached Exchange profile had become corrupted.",
+    "suggested_response": "Rebuilt the user's Exchange profile in Outlook, syncing resumed normally."
+  },
+  {
+    "ticket_id": 8,
+    "subject": "Monitor flickering",
+    "description": "User's external monitor flickers intermittently throughout the day.",
+    "category": "Hardware",
+    "urgency": "Low",
+    "summary": "The display cable connection was loose.",
+    "suggested_response": "Reseated the display cable, flickering stopped."
+  }
+]
