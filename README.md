@@ -2,7 +2,7 @@
 
 A RAG (Retrieval-Augmented Generation) system that answers IT support questions using resolved tickets as its knowledge base. Every answer comes with citations back to its actual source, a confidence check that says "I don't know" rather than guessing, and a human approval step before anything gets published.
 
-I built this as a companion project to [TicketAI](https://github.com/StanleyXisco/ticket-triage-mcp), my Claude API ticket triage tool. That project handles the "a ticket comes in" side. This one handles the other half: once tickets are resolved, how do you actually search and reuse that knowledge instead of solving the same problem from scratch every time.
+I built this as a companion project to [TicketAI](https://github.com/StanleyXisco/ticket-triage-mcp-), my Claude API ticket triage tool. That project handles the "a ticket comes in" side. This one handles the other half: once tickets are resolved, how do you actually search and reuse that knowledge instead of solving the same problem from scratch every time.
 
 ## What it does
 
