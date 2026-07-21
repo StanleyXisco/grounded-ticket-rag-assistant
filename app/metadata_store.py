@@ -23,7 +23,8 @@ def init_db() -> None:
             """
             CREATE TABLE IF NOT EXISTS chunks (
                 chunk_id TEXT PRIMARY KEY,
-                source_ticket_id INTEGER NOT NULL,
+                source_ticket_id INTEGER,
+                source TEXT NOT NULL DEFAULT 'resolved_ticket',
                 text TEXT NOT NULL,
                 created_at TEXT NOT NULL
             )
@@ -31,19 +32,33 @@ def init_db() -> None:
         )
 
 
-def record_chunk(chunk_id: str, source_ticket_id: int, text: str) -> None:
-    """Record (or update) metadata for an ingested chunk."""
+def record_chunk(
+    chunk_id: str,
+    text: str,
+    source_ticket_id: int | None = None,
+    source: str = "resolved_ticket",
+) -> None:
+    """Record (or update) metadata for a chunk.
+
+    `source` distinguishes where this chunk actually came from:
+    "resolved_ticket" for chunks ingested from TicketAI's tickets, or
+    "ai_generated_approved" for chunks created from a human-approved
+    generated answer (see approval.py). Keeping this explicit, rather
+    than just inferring it from whether source_ticket_id is set, means
+    anyone auditing the knowledge base later can tell the two apart at
+    a glance, not just when they know to check for a null id.
+    """
     created_at = datetime.now(timezone.utc).isoformat()
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute(
             """
-            INSERT INTO chunks (chunk_id, source_ticket_id, text, created_at)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO chunks (chunk_id, source_ticket_id, source, text, created_at)
+            VALUES (?, ?, ?, ?, ?)
             ON CONFLICT(chunk_id) DO UPDATE SET
                 text = excluded.text,
                 created_at = excluded.created_at
             """,
-            (chunk_id, source_ticket_id, text, created_at),
+            (chunk_id, source_ticket_id, source, text, created_at),
         )
 
 

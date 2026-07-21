@@ -144,6 +144,53 @@ directly against a hand constructed scenario with known correct answers
 wrong-citation case), and confirmed all three summary metrics matched
 hand-computed expected values exactly.
 
+## feature/approval-workflow
+
+**What**: `app/approval.py`, plus schema changes to `app/metadata_store.py`
+(nullable `source_ticket_id`, new `source` column) and a matching update
+to `app/ingestion.py`.
+
+**Scope clarification, discussed before building**: this is an
+agent-assist pattern, not a fully autonomous chatbot answering end users
+directly. An IT agent asks the system a question or reviews a
+system-suggested draft, the system returns an answer with citations
+marked `pending`, and the agent, not the original requester, decides to
+approve or reject it. This mirrors TOPdesk's own stated principle, AI
+proposes, a person decides, and their actual product: an AI answer
+assistant that drafts from the knowledge system, with the resolving
+agent deciding whether to use it.
+
+**The governance decision, and why it matters**: an approved answer
+gets published back into the knowledge base as a new, searchable chunk,
+so future similar questions can be answered directly from it, mirroring
+TOPdesk's own knowledge-item-generation feature. Critically, this is
+NOT indistinguishable from the original resolved-ticket data. It's
+explicitly tagged `source="ai_generated_approved"` versus
+`source="resolved_ticket"`, in both the vector store metadata and the
+SQLite metadata store, queryable independently. Two reasons this
+distinction is not just a nice-to-have:
+1. Without it, the knowledge base can quietly fill with near-duplicate,
+   AI-paraphrased content over time, adding noise that can hurt
+   retrieval rather than help it.
+2. Without it, AI-generated content silently becomes a source future AI
+   generations retrieve from and build on, a feedback loop that's easy
+   to miss precisely because each individual step still passed human
+   review. Being able to query "show me everything that originated from
+   an AI answer, not an original ticket" is what makes that loop
+   auditable instead of invisible.
+
+This was a real design gap in the first draft of this branch, caught by
+asking "does approval update the knowledge base?" before writing any
+code, worth recording here since it's exactly the kind of governance
+thinking worth being able to explain, not just the fact that it exists.
+
+**Verified**: tested the full lifecycle, submit two drafts, approve one
+with a reviewer recorded, reject the other with a reason recorded, and
+confirmed only the approved one produced a new vector store entry
+(`published_chunk_id` stayed `None` for the rejected one). Also
+confirmed the two source tags are independently queryable via direct
+SQL.
+
 ## Still to come
 
 - `feature/confidence-handling` — retrieval-level "I don't know" when

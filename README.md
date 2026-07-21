@@ -29,7 +29,13 @@ Built and verified so far:
   cited source, run against a labeled set of 12 test questions to
   produce measurable accuracy figures, not just a claim that the system
   works.
+- **Human approval workflow**: draft answers are reviewed by an IT agent
+  before anything is published, an agent-assist pattern, not a fully
+  autonomous chatbot. Approved answers are published back into the
+  knowledge base as new chunks, explicitly tagged separately from
+  original resolved-ticket data, so the two sources stay independently
+  auditable rather than silently blending together over time.
 
-Still to come: a human approval workflow, incremental re-indexing, an
-MCP server, and the full test suite.
+Still to come: incremental re-indexing, an MCP server, and the full
+test suite.
 
