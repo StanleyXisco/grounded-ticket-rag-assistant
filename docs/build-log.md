@@ -191,6 +191,28 @@ confirmed only the approved one produced a new vector store entry
 confirmed the two source tags are independently queryable via direct
 SQL.
 
+## feature/reindexing
+
+**What**: `app/reindexing.py`, plus the missing `delete_chunk` added to
+`app/metadata_store.py` (vector_store already had one, metadata_store
+didn't, so full removal wasn't actually possible end to end before this
+branch).
+
+**Key point, mostly already true before this branch**: incremental
+updates already worked as a side effect of two earlier decisions,
+Chroma's `add_chunk` uses upsert, and `metadata_store.record_chunk` uses
+`ON CONFLICT DO UPDATE`. This branch's real contribution isn't new
+plumbing, it's making "this ticket changed" and "this ticket should be
+removed" into clear, named, tested entry points rather than an untested
+side effect of how the storage layer happens to work.
+
+**Verified**: tested all three states directly, initial ingest, an
+update that changed the ticket's content (confirmed the vector store
+count stayed at 1, proving replacement rather than duplication, while
+the stored text genuinely changed), and a full removal (confirmed gone
+from both the vector store and metadata store), plus confirmed calling
+remove on an already-removed ticket doesn't raise.
+
 ## Still to come
 
 - `feature/confidence-handling` — retrieval-level "I don't know" when
