@@ -1,4 +1,4 @@
-# KnowledgeBot
+# Grounded Ticket RAG Assistant
 
 A RAG (Retrieval-Augmented Generation) system that answers IT support questions using resolved tickets as its knowledge base. Every answer comes with citations back to its actual source, a confidence check that says "I don't know" rather than guessing, and a human approval step before anything gets published.
 
@@ -99,10 +99,10 @@ To connect it to Claude Desktop, add to `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "knowledgebot": {
+    "grounded-ticket-rag-assistant": {
       "command": "python",
       "args": ["-m", "mcp_server.server"],
-      "cwd": "/absolute/path/to/knowledgebot",
+      "cwd": "/absolute/path/to/grounded-ticket-rag-assistant",
       "env": { "ANTHROPIC_API_KEY": "sk-ant-..." }
     }
   }

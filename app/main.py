@@ -1,5 +1,5 @@
 """
-FastAPI REST service for KnowledgeBot.
+FastAPI REST service for Grounded Ticket RAG Assistant.
 
 The second of two thin interfaces sitting on the exact same core logic
 as mcp_server/server.py, same four capabilities (ask, list pending,
@@ -36,7 +36,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="KnowledgeBot",
+    title="Grounded Ticket RAG Assistant",
     description="RAG system answering IT support questions from resolved tickets",
     version="0.1.0",
     lifespan=lifespan,

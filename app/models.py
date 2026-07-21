@@ -1,7 +1,7 @@
 """
 Pydantic models for the REST API.
 
-Unlike TicketAI, where ask() always returns the same shape, KnowledgeBot's
+Unlike TicketAI, where ask() always returns the same shape, this project's
 ask() result genuinely varies: a declined answer (skipped_generation) has
 different populated fields than a full generated answer. Rather than
 force both cases into a rigid schema with lots of fields that don't

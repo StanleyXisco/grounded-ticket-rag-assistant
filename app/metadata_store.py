@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import sqlite3
 
-DB_PATH = Path(__file__).resolve().parent.parent / "knowledgebot.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "grounded_ticket_rag.db"
 
 
 def init_db() -> None:

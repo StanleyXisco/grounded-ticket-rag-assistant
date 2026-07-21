@@ -1,8 +1,7 @@
-# KnowledgeBot — System Architecture
+# Grounded Ticket RAG Assistant — System Architecture
 
-Working title, to be confirmed once we start the first build branch. This
-document captures the design we scoped out before writing any code, the
-same way TicketAI's README captured its design decisions.
+This document captures the design we scoped out before writing any code,
+the same way TicketAI's README captured its design decisions.
 
 ## What this is
 

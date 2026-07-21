@@ -1,5 +1,5 @@
 """
-MCP server for KnowledgeBot.
+MCP server for Grounded Ticket RAG Assistant.
 
 Exposes the RAG loop and the human approval workflow as MCP tools, same
 pattern as TicketAI: a small, deliberately scoped set of tools, not every
@@ -22,7 +22,7 @@ from mcp.server.fastmcp import FastMCP
 from app import approval, metadata_store
 from app.rag import ask
 
-mcp = FastMCP("knowledgebot")
+mcp = FastMCP("grounded-ticket-rag-assistant")
 
 
 @mcp.tool()
