@@ -213,6 +213,33 @@ the stored text genuinely changed), and a full removal (confirmed gone
 from both the vector store and metadata store), plus confirmed calling
 remove on an already-removed ticket doesn't raise.
 
+## feature/mcp-server
+
+**What**: `mcp_server/server.py`, four tools.
+
+**Tool scope, decided before writing code**: `ask_knowledge_base`
+(wraps `rag.ask()`, with an optional flag to submit the result for
+review in the same call), `list_pending_reviews`, `approve_answer`, and
+`reject_answer` (all wrapping `approval.py`). Same "few, well-scoped
+tools" pattern as TicketAI, not every internal function exposed.
+
+**Deliberately left out**: the groundedness evaluation harness. That's
+a development-time check run against a known labeled test set to
+validate the system, not something that belongs as a live, mid-
+conversation tool call. Exposing it would be scope creep without real
+benefit, it stays a script the developer runs directly, the same way
+TicketAI's tests aren't exposed as tools either.
+
+**Verified**: confirmed all four tools register correctly, then ran the
+full real workflow through the actual tool functions (not just the
+underlying app modules): asked a question with `submit_for_review=True`,
+confirmed a review_id was assigned and the item appeared in
+`list_pending_reviews`, approved it and confirmed both the status change
+and the knowledge-base publishing happened correctly through this layer,
+confirmed the pending list cleared afterward, and confirmed calling
+`approve_answer` on a nonexistent id returns a clean error dict instead
+of raising.
+
 ## Still to come
 
 - `feature/confidence-handling` — retrieval-level "I don't know" when
