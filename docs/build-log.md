@@ -302,6 +302,36 @@ verification runs. This is itself worth noting as the actual value of a
 real test suite over ad hoc manual checks, it catches interaction and
 edge cases that a single happy-path run doesn't surface.
 
+## feature/fastapi-service
+
+**What**: `app/main.py`, `app/models.py`, `tests/test_api.py` (8 tests).
+
+**Why this branch exists at all**: the original architecture plan
+(`docs/architecture.md`, written before any code) called for two thin
+interfaces, REST and MCP, on the same core logic, same as TicketAI. The
+project went straight from the core RAG loop to MCP and this got
+dropped without a deliberate decision, more drift than design. Caught
+when the user asked directly what the REST API was originally supposed
+to contain, worth recording that the gap was found by someone actually
+checking the plan against what got built, not by a systematic review on
+my end.
+
+**What makes this different from TicketAI's API layer**: `ask()`'s
+result shape genuinely varies (a declined answer has different populated
+fields than a full generated answer), so `AnswerResponse` makes the
+answer-specific fields `Optional` and reflects that honestly, rather
+than forcing a rigid schema that doesn't match what the function
+actually returns.
+
+**Verified**: full lifecycle tested through the actual HTTP layer via
+FastAPI's TestClient, healthz, ask with and without review submission,
+the low-confidence decline path (confirmed generation is genuinely
+skipped, not just ignored, same check as the MCP and rag-level tests),
+approve (confirmed knowledge-base publishing works through this layer
+too), reject, and 404s for both approve and reject on a nonexistent
+review id. 60 tests pass project-wide after this branch (52 before, plus
+8 new).
+
 ## Still to come
 
 - `feature/confidence-handling` — retrieval-level "I don't know" when
