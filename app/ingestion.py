@@ -48,12 +48,14 @@ def ingest_ticket(ticket: dict) -> str:
         metadata={
             "source_ticket_id": ticket["ticket_id"],
             "category": ticket.get("category", "Unknown"),
+            "source": "resolved_ticket",
         },
     )
     metadata_store.record_chunk(
         chunk_id=chunk_id,
-        source_ticket_id=ticket["ticket_id"],
         text=passage,
+        source_ticket_id=ticket["ticket_id"],
+        source="resolved_ticket",
     )
     return chunk_id
 
