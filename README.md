@@ -35,7 +35,9 @@ Built and verified so far:
   knowledge base as new chunks, explicitly tagged separately from
   original resolved-ticket data, so the two sources stay independently
   auditable rather than silently blending together over time.
+- **Incremental re-indexing**: a ticket can be updated or removed from
+  the knowledge base without rebuilding anything else, tested directly
+  against both storage layers.
 
-Still to come: incremental re-indexing, an MCP server, and the full
-test suite.
+Still to come: an MCP server, and the full test suite.
 
