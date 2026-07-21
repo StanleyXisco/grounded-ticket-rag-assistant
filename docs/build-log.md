@@ -80,6 +80,37 @@ correctly) and a deliberately broken case (a citation for a chunk that
 was never retrieved), confirming the invalid one gets caught and
 flagged rather than accepted.
 
+## feature/confidence-handling
+
+**What**: `app/confidence.py`, plus updates to `app/rag.py`.
+
+**Key decision**: this adds a retrieval-level check, separate from and
+complementary to the generation-level `sufficient_context` self-report
+already in `generation.py`. If the best retrieved chunk's distance score
+is too weak, `ask()` skips the generation call entirely and returns an
+"I don't know" style result immediately, no API call spent. This catches
+"nothing in the knowledge base is even topically close," a cheap, fast
+filter. Claude's self-report catches the subtler case of topically
+similar chunks that don't actually contain the specific answer, which a
+similarity score alone can't detect. Both checks are needed, neither
+makes the other redundant.
+
+**Honest limitation**: the distance threshold (`MAX_DISTANCE = 1.0`) is
+a placeholder, chosen without real embeddings or real evaluation data,
+since this sandbox can't download the actual embedding model. It needs
+to be re-tuned empirically once this runs with the real model and a real
+set of test questions, documented clearly in the code itself, not just
+here.
+
+**Verified**: tested both branches directly, confirmed via a mocked
+`is_confident` that generation is called when confident and genuinely
+never called at all (not just ignored) when confidence is low. Also hit
+and fixed a real `unittest.mock.patch` gotcha along the way, patching
+`app.confidence.is_confident` silently did nothing because `rag.py`
+imports the name directly (`from app.confidence import is_confident`),
+so the patch has to target `app.rag.is_confident`, where the name is
+actually used, not where it's defined.
+
 ## Still to come
 
 - `feature/confidence-handling` — retrieval-level "I don't know" when
